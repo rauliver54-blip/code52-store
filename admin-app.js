@@ -13,7 +13,7 @@ async function verifyAdmin(user){
 }
 async function loadProducts(){
  message("catalogMessage","Загружаем каталог…");
- const {data,error}=await db.from("products").select("id,name,slug,category,price_rub,is_active,is_featured,product_images(storage_path,sort_order)").order("created_at",{ascending:false});
+ const {data,error}=await db.from("products").select("id,name,slug,description,category,price_rub,is_active,is_featured,product_images(storage_path,sort_order)").order("created_at",{ascending:false});
  if(error){message("catalogMessage","Ошибка загрузки: "+error.message);return}
  productRows=data||[];renderProducts();message("catalogMessage",productRows.length+" товаров в базе");
 }
@@ -35,7 +35,6 @@ function editProduct(id){
  el("productId").value=p.id;el("productName").value=p.name;el("productSlug").value=p.slug;el("productCategory").value=p.category;el("productPrice").value=p.price_rub;el("productDescription").value=p.description||"";el("productFeatured").checked=p.is_featured;el("productActive").checked=p.is_active;el("productImage").value="";
  el("editorTitle").textContent="Редактировать товар";message("editorMessage","");el("productEditor").classList.remove("hidden");el("productEditor").scrollIntoView({behavior:"smooth"});
 }
-function makeSlug(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g"")}
 async function saveProduct(e){
  e.preventDefault();const id=el("productId").value;
  const payload={name:el("productName").value.trim(),slug:el("productSlug").value.trim(),category:el("productCategory").value,price_rub:Number(el("productPrice").value),description:el("productDescription").value.trim(),is_featured:el("productFeatured").checked,is_active:el("productActive").checked};
