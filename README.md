@@ -1,19 +1,51 @@
 # CODE52 Storefront
 
-Responsive streetwear storefront prototype for CODE52.
+Адаптивный frontend интернет-магазина CODE52 в визуальном направлении Ammo Brand / streetwear.
 
-## Current scope
-- Editorial black/white visual direction inspired by the user's Ammo Brand reference.
-- Responsive home page and navigation.
-- Demo product catalog with category filters and search.
-- Interactive demo cart (client-side only).
-- Brand manifesto section prepared for the supplied CODE52 emblem.
+## Реализовано в репозитории
 
-## Run locally
-Open index.html in a browser.
+- Главная страница и адаптивная навигация.
+- Каталог с поиском и фильтрами.
+- Клиентская демо-корзина.
+- Подключение публичного каталога Supabase через `supabase-config.js`.
+- Страница закрытой админ-панели `admin.html`.
+- Вход администратора через Supabase Auth.
+- Управление товарами: создание, редактирование, публикация и удаление.
+- Загрузка изображений товаров в Supabase Storage.
+- SQL-схема с таблицами каталога, вариантов, профилей и заказов, а также RLS-политиками.
 
-## Not production-ready yet
-No backend, persistent database, real checkout, payment provider, shipping integration, customer accounts, or admin dashboard are connected. Product data is currently sample data. These features must be implemented and tested before accepting real orders.
+## Подключение Supabase
 
-## Deployment
-Can be deployed as a static frontend to a hosting provider, then connected to code52.shop after DNS and HTTPS configuration.
+1. Создайте проект Supabase.
+2. Откройте SQL Editor и выполните файл `supabase/schema.sql`.
+3. Вставьте Project URL и публичный anon/publishable key в `supabase-config.js`.
+4. Создайте пользователя администратора в Supabase Auth.
+5. В SQL Editor назначьте ему роль администратора по UUID пользователя:
+
+```sql
+update public.profiles
+set role = 'admin'
+where id = 'AUTH_USER_UUID';
+```
+
+6. Откройте `https://code52.shop/admin.html` и войдите с учётными данными администратора.
+
+В браузерный конфиг разрешено помещать только публичный anon/publishable key. Никогда не добавляйте `service_role` key в frontend, GitHub или переписку.
+
+## Что пока не готово к реальным заказам
+
+- Серверная функция создания заказа с повторной проверкой цены и наличия.
+- Реальный checkout и интеграция платёжного провайдера.
+- Доставка, уведомления и управление жизненным циклом заказа.
+- Проверка всей цепочки заказа в тестовой среде.
+- Финальная проверка безопасности и production-настроек.
+
+Корзина пока работает на стороне браузера и не оформляет заказ. Не принимайте реальные оплаты до реализации и тестирования серверного оформления заказа.
+
+## Запуск локально
+
+Откройте `index.html` через локальный статический сервер или хостинг. Для каталога и админ-панели требуется заполненный `supabase-config.js`.
+
+## Деплой
+
+Основной публичный адрес: https://code52.shop
