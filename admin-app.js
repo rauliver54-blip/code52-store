@@ -13,7 +13,7 @@ async function verifyAdmin(user){
 }
 async function loadProducts(){
  message("catalogMessage","Загружаем каталог…");
- const {data,error}=await db.from("products").select("id,name,slug,description,category,price_rub,is_active,is_featured,undefined").order("created_at",{ascending:false});
+ const {data,error}=await db.from("products").select("id,name,slug,description,category,price_rub,is_active,is_featured,product_images(storage_path,sort_order),product_variants(id,size,stock_quantity,is_active)").order("created_at",{ascending:false});
  if(error){message("catalogMessage","Ошибка загрузки: "+error.message);return}
  productRows=data||[];renderProducts();message("catalogMessage",productRows.length+" товаров в базе");
 }
