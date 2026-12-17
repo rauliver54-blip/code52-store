@@ -13,7 +13,7 @@ async function verifyAdmin(user){
 }
 async function loadProducts(){
  message("catalogMessage","Загружаем каталог…");
- const {data,error}=await db.from("products").select("id,name,slug,description,category,price_rub,is_active,is_featured,product_images(storage_path,sort_order),product_variants(id,size,stock_quantity,is_active)").order("created_at",{ascending:false});
+ const {data,error}=await db.from("products").select("id,name,slug,description,category,price_rub,is_active,is_featured,badge_text,product_images(storage_path,sort_order),product_variants(id,size,stock_quantity,is_active)").order("created_at",{ascending:false});
  if(error){message("catalogMessage","Ошибка загрузки: "+error.message);return}
  productRows=data||[];renderProducts();message("catalogMessage",productRows.length+" товаров в базе");
 }
@@ -32,12 +32,12 @@ function renderProducts(){
 function resetEditor(){el("productForm").reset();el("productId").value="";el("editorTitle").textContent="Новый товар";message("editorMessage","");el("productEditor").classList.add("hidden")}
 function editProduct(id){
  const p=productRows.find(x=>x.id===id);if(!p)return;
- el("productId").value=p.id;el("productName").value=p.name;el("productSlug").value=p.slug;el("productCategory").value=p.category;el("productPrice").value=p.price_rub;el("productDescription").value=p.description||"";el("productSizes").value="";el("productFeatured").checked=p.is_featured;el("productActive").checked=p.is_active;el("productImage").value="";el("productSizes").value=(p.product_variants||[]).filter(v=>v.is_active).map(v=>v.size+":"+v.stock_quantity).join(", ");
+ el("productId").value=p.id;el("productName").value=p.name;el("productSlug").value=p.slug;el("productCategory").value=p.category;el("productPrice").value=p.price_rub;el("productDescription").value=p.description||"";el("productBadge").value=p.badge_text||"";el("productSizes").value="";el("productFeatured").checked=p.is_featured;el("productActive").checked=p.is_active;el("productImage").value="";el("productSizes").value=(p.product_variants||[]).filter(v=>v.is_active).map(v=>v.size+":"+v.stock_quantity).join(", ");
  el("editorTitle").textContent="Редактировать товар";message("editorMessage","");el("productEditor").classList.remove("hidden");el("productEditor").scrollIntoView({behavior:"smooth"});
 }
 async function saveProduct(e){
  e.preventDefault();const id=el("productId").value;
- const sizesText=el("productSizes").value.trim();const variants=[];if(sizesText){for(const part of sizesText.split(",")){const match=part.trim().match(/^(.+?)\s*:\s*(\d+)$/);if(!match||Number(match[2])<0){message("editorMessage","Формат размеров: S:5, M:3, L:2. Остаток должен быть целым числом.");return}variants.push({size:match[1].trim().toUpperCase(),stock_quantity:Number(match[2]),is_active:true})}}const payload={name:el("productName").value.trim(),slug:el("productSlug").value.trim(),category:el("productCategory").value,price_rub:Number(el("productPrice").value),description:el("productDescription").value.trim(),is_featured:el("productFeatured").checked,is_active:el("productActive").checked};
+ const sizesText=el("productSizes").value.trim();const variants=[];if(sizesText){for(const part of sizesText.split(",")){const match=part.trim().match(/^(.+?)\s*:\s*(\d+)$/);if(!match||Number(match[2])<0){message("editorMessage","Формат размеров: S:5, M:3, L:2. Остаток должен быть целым числом.");return}variants.push({size:match[1].trim().toUpperCase(),stock_quantity:Number(match[2]),is_active:true})}}const payload={name:el("productName").value.trim(),slug:el("productSlug").value.trim(),category:el("productCategory").value,price_rub:Number(el("productPrice").value),description:el("productDescription").value.trim(),badge_text:el("productBadge").value.trim(),is_featured:el("productFeatured").checked,is_active:el("productActive").checked};
  if(!payload.name||!payload.slug||!Number.isInteger(payload.price_rub)||payload.price_rub<0){message("editorMessage","Проверьте название, slug и цену.");return}
  const button=el("saveProductBtn");button.disabled=true;message("editorMessage","Сохраняем товар…");
  try{
