@@ -10,23 +10,7 @@ const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<
 function renderProducts(){
  const q=($("#searchInput").value||"").toLowerCase();
  const list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(p.name+" "+p.meta).toLowerCase().includes(q));
- $("#productGrid").innerHTML=list.map(p=>'<article class="product-card" data-open="'+escapeHTML(p.id)+'" tabindex="0" role="button" aria-label="Подробнее: '+escapeHTML(p.name)+'"><div class="product-photo '+escapeHTML(p.photo||"")+'">'+(p.image?'<img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':"")+(p.tag?'<span class="product-tag">'+escapeHTML(p.tag)+'</span>':"")+'<button class="quick-add" type="button" data-open="'+escapeHTML(p.id)+'">ВЫБРАТЬ РАЗМЕР ↗</button></div><div class="product-info"><div><div class="product-name">'+escapeHTML(p.name)+'</div><div class="product-meta">'+escapeHTML(p.meta)+'</div></div><div class="product-price">'+money(p.price)+'</div></div></article>').join("")||'<p class="empty-cart">Ничего не найдено.</p>';
-}
-function renderCart(){
- const count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.price*x.qty,0);
- $("#cartCount").textContent=count;$("#drawerCount").textContent="("+count+")";$("#cartTotal").textContent=money(total);
- $("#cartItems").innerHTML=cart.length?cart.map(x=>'<div class="cart-row"><div><strong>'+escapeHTML(x.name)+'</strong><br><span>Размер: '+escapeHTML(x.size)+' · '+x.qty+' × '+money(x.price)+'</span></div><div><strong>'+money(x.qty*x.price)+'</strong><br><button data-remove="'+escapeHTML(x.cartKey)+'">УДАЛИТЬ</button></div></div>').join(""):'<p class="empty-cart">Здесь пока пусто.</p>';
-}
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000)}
-function openProduct(id){
- const p=products.find(x=>String(x.id)===String(id));if(!p)return;
- selectedProduct=p;selectedVariant=null;modalQuantity=1;
- $("#modalName").textContent=p.name;$("#modalPrice").textContent=money(p.price);$("#modalDescription").textContent=p.description||"";
- $("#modalQty").textContent="1";$("#modalStock").textContent="";
- const imgs=p.images?.length?p.images:(p.image?[p.image]:[]);
- $("#modalGallery").innerHTML=imgs.length?imgs.map(src=>'<img src="'+escapeHTML(src)+'" alt="'+escapeHTML(p.name)+'">').join(""):'<div class="modal-placeholder">CODE52</div>';
- const variants=p.variants||[];
- $("#sizeOptions").innerHTML=variants.length?variants.map(v=>'<button type="button" class="size-option" data-variant="'+escapeHTML(v.id)+'" '+(Number(v.stock)<=0?'disabled':'')+'>'+escapeHTML(v.size)+(Number(v.stock)<=0?' · НЕТ':'')+'</button>').join(""):'<p class="modal-no-sizes">Размеры пока не добавлены. Свяжитесь с нами для уточнения наличия.</p>';
+ $("#productGrid").innerHTML=list.map(p=>'<article class="product-card" data-open="'+escapeHTML(p.id)+'" tabindex="0" role="button" aria-label="Подробнее: '+escapeHTML(p.name)+'"><div class="product-photo '+escapeHTML(p.photo||"")+'">'+(p.image?'<img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':"")+(p.tag?'<span class="product-tag">'+escapeHTML(p.tag)+'</span>':"")).join(""):'<p class="modal-no-sizes">Размеры пока не добавлены. Свяжитесь с нами для уточнения наличия.</p>';
  $("#sizeHint").textContent=variants.length?"Выберите доступный вариант":"Нет вариантов";
  updateModalButton();
  $("#productModal").classList.add("open");$("#productModal").setAttribute("aria-hidden","false");document.body.classList.add("modal-open");
