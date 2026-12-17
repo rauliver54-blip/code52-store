@@ -1,0 +1,24 @@
+name: Deploy CODE52 create-order Edge Function
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "supabase/functions/create-order/**"
+      - ".github/workflows/deploy-create-order.yml"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_ID: zlpbqmwqsjvibhshcvhu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Deploy create-order
+        run: supabase functions deploy create-order --project-ref "$PROJECT_ID" --no-verify-jwt --use-api
