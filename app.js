@@ -44,7 +44,7 @@ async function loadSupabaseCatalog(){
   if(error)throw error;
   products=(data||[]).map(p=>{
    const images=(p.product_images||[]).sort((a,b)=>a.sort_order-b.sort_order).map(x=>supabaseClient.storage.from("product-images").getPublicUrl(x.storage_path).data.publicUrl);
-   return {id:p.id,name:p.name,description:p.description,category:p.category,price:Number(p.price_rub),tag:p.is_featured?"FEATURED":"",meta:p.category,image:images[0]||null,images,photo:"",variants:(p.product_variants||[]).filter(v=>v.is_active).map(v=>({id:v.id,size:v.size,color:v.color,stock:v.stock_quantity}))};
+   return {id:p.id,name:p.name,description:p.description,category:p.category,price:Number(p.price_rub),tag:p.badge_text||"",meta:p.category,image:images[0]||null,images,photo:"",variants:(p.product_variants||[]).filter(v=>v.is_active).map(v=>({id:v.id,size:v.size,color:v.color,stock:v.stock_quantity}))};
   });
   renderProducts();
  }catch(err){console.error("CODE52 catalog:",err);toast("Не удалось загрузить каталог из базы данных")}
