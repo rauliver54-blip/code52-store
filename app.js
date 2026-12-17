@@ -40,7 +40,7 @@ async function loadSupabaseCatalog(){
  const cfg=window.CODE52_CONFIG||{};if(!window.supabase||!cfg.supabaseUrl||!cfg.supabaseAnonKey)return;
  try{
   supabaseClient=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
-  const {data,error}=await supabaseClient.from("products").select("id,name,description,category,price_rub,is_featured,product_images(storage_path,alt_text,sort_order),product_variants(id,size,color,stock_quantity,is_active)").eq("is_active",true).order("sort_order",{ascending:true});
+  const {data,error}=await supabaseClient.from("products").select("id,name,description,category,price_rub,is_featured,badge_text,product_images(storage_path,alt_text,sort_order),product_variants(id,size,color,stock_quantity,is_active)").eq("is_active",true).order("sort_order",{ascending:true});
   if(error)throw error;
   products=(data||[]).map(p=>{
    const images=(p.product_images||[]).sort((a,b)=>a.sort_order-b.sort_order).map(x=>supabaseClient.storage.from("product-images").getPublicUrl(x.storage_path).data.publicUrl);
