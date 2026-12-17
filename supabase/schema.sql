@@ -51,6 +51,7 @@ create table if not exists public.products (
   compare_at_price_rub integer check (compare_at_price_rub is null or compare_at_price_rub >= 0),
   is_active boolean not null default false,
   is_featured boolean not null default false,
+  badge_text text not null default '',
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
