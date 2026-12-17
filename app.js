@@ -10,7 +10,7 @@ const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<
 function renderProducts(){
  const q=($("#searchInput").value||"").toLowerCase();
  const list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(p.name+" "+p.meta).toLowerCase().includes(q));
- $("#productGrid").innerHTML=list.map(p=>'<article class="product-card" data-open="'+escapeHTML(p.id)+'" tabindex="0" role="button" aria-label="Подробнее: '+escapeHTML(p.name)+'"><div class="product-photo '+escapeHTML(p.photo||"")+'">'+(p.image?'<img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':"")+(p.tag?'<span class="product-tag">'+escapeHTML(p.tag)+'</span>':"")+'</div><div class="product-info"><div><div class="product-name">'+escapeHTML(p.name)+'</div><div class="product-meta">'+escapeHTML(p.meta)+'</div></div><div class="product-price">'+money(p.price)+'</div></div></article>').join("")||'<p class="empty-cart">Ничего не найдено.</p>';
+ $("#productGrid").innerHTML=list.map(p=>'<article class="product-card" data-open="'+escapeHTML(p.id)+'" tabindex="0" role="button" aria-label="Подробнее: '+escapeHTML(p.name)+'"><div class="product-photo '+escapeHTML(p.photo||"")+'">'+(p.image?'<img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':"")+(p.tag?'<span class="product-tag" style="--tag-bg:'+escapeHTML(/^#[0-9a-fA-F]{6}$/.test(p.tagBg||"")?p.tagBg:"#f4f3ef")+';--tag-color:'+escapeHTML(/^#[0-9a-fA-F]{6}$/.test(p.tagColor||"")?p.tagColor:"#080808")+';--tag-border:'+escapeHTML(/^#[0-9a-fA-F]{6}$/.test(p.tagBorder||"")?p.tagBorder:"#f4f3ef")+'">'+escapeHTML(p.tag)+'</span>':"")+'</div><div class="product-info"><div><div class="product-name">'+escapeHTML(p.name)+'</div><div class="product-meta">'+escapeHTML(p.meta)+'</div></div><div class="product-price">'+money(p.price)+'</div></div></article>').join("")||'<p class="empty-cart">Ничего не найдено.</p>';
 }
 function renderCart(){
  const count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.price*x.qty,0);
@@ -44,7 +44,7 @@ async function loadSupabaseCatalog(){
   if(error)throw error;
   products=(data||[]).map(p=>{
    const images=(p.product_images||[]).sort((a,b)=>a.sort_order-b.sort_order).map(x=>supabaseClient.storage.from("product-images").getPublicUrl(x.storage_path).data.publicUrl);
-   return {id:p.id,name:p.name,description:p.description,category:p.category,price:Number(p.price_rub),tag:p.badge_text||"",meta:p.category,image:images[0]||null,images,photo:"",variants:(p.product_variants||[]).filter(v=>v.is_active).map(v=>({id:v.id,size:v.size,color:v.color,stock:v.stock_quantity}))};
+   return {id:p.id,name:p.name,description:p.description,category:p.category,price:Number(p.price_rub),tag:p.badge_text||"",tagBg:p.badge_bg_color||"#f4f3ef",tagColor:p.badge_text_color||"#080808",tagBorder:p.badge_border_color||"#f4f3ef",meta:p.category,image:images[0]||null,images,photo:"",variants:(p.product_variants||[]).filter(v=>v.is_active).map(v=>({id:v.id,size:v.size,color:v.color,stock:v.stock_quantity}))};
   });
   renderProducts();
  }catch(err){console.error("CODE52 catalog:",err);toast("Не удалось загрузить каталог из базы данных")}
