@@ -28,7 +28,7 @@ Deno.serve(async (req: Request) => {
 
     if (name.length < 2 || name.length > 120) throw new Error("Проверьте имя.");
     if (phone.replace(/\D/g, "").length < 7 || phone.length > 30) throw new Error("Проверьте телефон.");
-    if (email.length > 254 || (email && !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email))) throw new Error("Проверьте e-mail.");
+    if (email.length > 254 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) throw new Error("Проверьте e-mail.");
     if (address.length < 2 || address.length > 500) throw new Error("Укажите город или адрес.");
     if (!["manager", "pickup", "courier", "other"].includes(method)) throw new Error("Неизвестный способ доставки.");
     if (comment.length > 1000 || !Array.isArray(items) || items.length < 1 || items.length > 30) throw new Error("Проверьте состав заказа.");
