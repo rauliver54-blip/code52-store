@@ -52,6 +52,9 @@ create table if not exists public.products (
   is_active boolean not null default false,
   is_featured boolean not null default false,
   badge_text text not null default '',
+  badge_bg_color text not null default '#f4f3ef',
+  badge_text_color text not null default '#080808',
+  badge_border_color text not null default '#f4f3ef',
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
