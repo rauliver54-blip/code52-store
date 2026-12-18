@@ -1,11 +1,119 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808"><meta name="description" content="CODE52 — современная одежда и streetwear."><title>CODE52 — Clothing & Streetwear</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
-<body><div class="announcement">CODE52 — NEW DROP / 2026</div><header class="header"><button class="icon-btn menu-toggle" id="menuToggle" aria-label="Меню">☰</button><a class="wordmark" href="#">CODE<span>52</span></a><nav class="nav" id="nav"><a href="#catalog">Каталог</a><a href="#new">Новинки</a><a href="#about">О бренде</a></nav><div class="header-actions"><button class="icon-btn" id="searchToggle" aria-label="Поиск">⌕</button><button class="cart-trigger" id="cartOpen">КОРЗИНА <span id="cartCount">0</span></button></div></header>
-<main><section class="hero" id="new"><div class="hero-image"><div class="hero-image-label">COLLECTION 01 / 2026</div><div class="hero-stamp">C<br>52</div></div><div class="hero-copy"><p class="eyebrow">NEW SEASON — CODE52</p><h1>ФОРМА.<br>ХАРАКТЕР.<br><span>СВОЙ КОД.</span></h1><p class="hero-sub">Одежда, которая говорит без лишних слов.</p><a class="button button-light" href="#catalog">СМОТРЕТЬ КОЛЛЕКЦИЮ <span>↗</span></a></div><div class="hero-index">01 — 03</div></section>
-<section class="ticker"><div>CODE52 <span>✳</span> STREETWEAR <span>✳</span> NEW DROP <span>✳</span> CODE52 <span>✳</span> STREETWEAR <span>✳</span> NEW DROP</div></section>
-<section class="section" id="catalog"><div class="section-heading"><div><p class="eyebrow">SELECT YOUR STYLE</p><h2>КАТАЛОГ<span>.</span></h2></div><p class="section-note">Отобранные вещи для повседневного гардероба.</p></div><div class="filters" id="filters"><button class="filter active" data-category="all">ВСЁ</button><button class="filter" data-category="tops">ВЕРХ</button><button class="filter" data-category="bottoms">НИЗ</button><button class="filter" data-category="accessories">АКСЕССУАРЫ</button></div><div class="product-grid" id="productGrid"></div></section>
-<section class="manifesto" id="about"><div class="manifesto-mark"><div class="brand-symbol">52</div></div><div class="manifesto-copy"><p class="eyebrow">THE CODE IS YOURS</p><h2>НЕ СЛЕДУЙ<br>ЗА ШУМОМ.<br><span>СОЗДАВАЙ СВОЁ.</span></h2><p>CODE52 — независимый взгляд на повседневную одежду. Чёткие формы, выразительные детали и свобода быть собой.</p></div></section>
-<section class="newsletter"><p class="eyebrow">STAY IN THE LOOP</p><h2>ПЕРВЫМ УЗНАВАЙ<br>О НОВЫХ ДРОПАХ.</h2><form id="newsletterForm"><input type="email" placeholder="ТВОЙ E-MAIL" required><button type="submit">ПОДПИСАТЬСЯ ↗</button></form><small id="newsletterMessage">Никакого спама. Только новости CODE52.</small></section></main>
-<footer class="footer"><a class="wordmark" href="#">CODE<span>52</span></a><p>© 2026 CODE52. ALL RIGHTS RESERVED.</p><div><a href="#delivery">ДОСТАВКА</a><a href="#contacts">КОНТАКТЫ</a><a href="#privacy">ПОЛИТИКА</a></div></footer>
-<div class="overlay" id="overlay"></div><aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><h3>КОРЗИНА <span id="drawerCount">(0)</span></h3><button class="icon-btn" id="cartClose">✕</button></div><div class="cart-items" id="cartItems"><p class="empty-cart">Здесь пока пусто.</p></div><div class="drawer-bottom"><div class="total"><span>ИТОГО</span><strong id="cartTotal">0 ₽</strong></div><button class="button button-light checkout" id="checkoutBtn">ОФОРМИТЬ ЗАКАЗ ↗</button><small>Стоимость доставки и способ оплаты менеджер подтвердит отдельно.</small></div></aside>
-<section class="product-modal" id="productModal" aria-hidden="true"><button class="modal-close" id="productModalClose" aria-label="Закрыть">✕</button><div class="modal-gallery" id="modalGallery"></div><div class="modal-details"><p class="eyebrow">CODE52 / PRODUCT</p><h2 id="modalName"></h2><p class="modal-price" id="modalPrice"></p><p class="modal-description" id="modalDescription"></p><div class="size-heading"><strong>РАЗМЕР</strong><span id="sizeHint">Выберите размер</span></div><div class="size-options" id="sizeOptions"></div><div class="quantity-row"><span>КОЛИЧЕСТВО</span><div><button id="qtyMinus" type="button">−</button><b id="modalQty">1</b><button id="qtyPlus" type="button">+</button></div></div><button class="button button-light modal-add" id="modalAdd" type="button" disabled>ВЫБЕРИТЕ РАЗМЕР</button><p class="modal-stock" id="modalStock"></p></div></section><section class="checkout-modal" id="checkoutModal" aria-hidden="true"><div class="checkout-panel"><div class="checkout-head"><div><p class="eyebrow">CODE52 / CHECKOUT</p><h2>ОФОРМЛЕНИЕ<br>ЗАКАЗА</h2></div><button class="icon-btn" id="checkoutClose" type="button" aria-label="Закрыть">✕</button></div><form id="checkoutForm"><label>ИМЯ И ФАМИЛИЯ<input name="customer_name" autocomplete="name" required maxlength="120" placeholder="Как к вам обращаться"></label><label>ТЕЛЕФОН<input name="customer_phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+7 900 000-00-00"></label><label>E-MAIL <span>(НЕОБЯЗАТЕЛЬНО)</span><input name="customer_email" type="email" autocomplete="email" maxlength="254" placeholder="mail@example.com"></label><label>СПОСОБ ДОСТАВКИ<select name="delivery_method" required><option value="manager">Согласовать с менеджером</option><option value="pickup">Самовывоз — детали согласуем</option><option value="courier">Курьер — детали согласуем</option><option value="other">Другой способ — обсудить</option></select></label><label>АДРЕС / ГОРОД<textarea name="delivery_address" required maxlength="500" rows="2" placeholder="Укажите город и адрес или напишите «уточнить»"></textarea></label><label>КОММЕНТАРИЙ <span>(НЕОБЯЗАТЕЛЬНО)</span><textarea name="customer_comment" maxlength="1000" rows="2" placeholder="Пожелания к заказу"></textarea></label><div class="checkout-summary"><div><span>ТОВАРЫ</span><strong id="checkoutSubtotal">0 ₽</strong></div><div><span>ДОСТАВКА</span><strong>СОГЛАСУЕТСЯ</strong></div><div class="checkout-grand"><span>К ОПЛАТЕ ЗА ТОВАРЫ</span><strong id="checkoutTotal">0 ₽</strong></div></div><p class="checkout-note">После отправки заказа менеджер свяжется с вами для подтверждения наличия, стоимости и сроков доставки, а также способа оплаты. Сейчас оплата на сайте не принимается.</p><button class="button button-light checkout-submit" id="checkoutSubmit" type="submit">ПОДТВЕРДИТЬ ЗАКАЗ ↗</button><p class="checkout-result" id="checkoutResult" role="status"></p></form></div></section><div class="search-panel" id="searchPanel"><input id="searchInput" placeholder="ПОИСК ПО КАТАЛОГУ"><button id="searchClose">✕</button></div><div class="toast" id="toast"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="app.js"></script></body></html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="CODE52 — independent streetwear. Defined by no one.">
+<title>CODE52 — Independent Streetwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="announcement">INDEPENDENT STREETWEAR — CODE52</div>
+<header class="header" id="siteHeader">
+  <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню">☰</button>
+  <a class="wordmark" href="#top" aria-label="CODE52 — главная">CODE52</a>
+  <nav class="nav" id="nav" aria-label="Основная навигация">
+    <a href="#catalog">SHOP</a><a href="#new">NEW ARRIVALS</a><a href="#categories">CATEGORIES</a><a href="#about">ABOUT</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn header-search" id="searchToggle" type="button" aria-label="Поиск">SEARCH</button>
+    <button class="cart-trigger" id="cartOpen" type="button">BAG (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" id="new" aria-label="CODE52 campaign">
+    <img class="hero-image" src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=2200&q=90" alt="Монохромная streetwear кампания" fetchpriority="high">
+    <div class="hero-content">
+      <p class="hero-kicker">INDEPENDENT STREETWEAR</p>
+      <h1 class="hero-title">CODE52</h1>
+      <p class="hero-sub">DEFINED BY NO ONE.</p>
+      <a class="button button-light" href="#catalog">EXPLORE COLLECTION</a>
+    </div>
+    <div class="hero-bottom"><span>COLLECTION 01 / 2026</span><span>SCROLL TO EXPLORE ↓</span></div>
+  </section>
+  <section class="section" id="catalog">
+    <div class="section-head">
+      <div><div class="eyebrow">01 / THE LATEST DROP</div><h2 class="section-title">NEW ARRIVALS</h2></div>
+      <a class="text-link" href="#categories">VIEW CATEGORIES ↗</a>
+    </div>
+    <div class="product-toolbar">
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="all" type="button">ALL</button>
+        <button class="filter" data-category="tops" type="button">TOPS</button>
+        <button class="filter" data-category="bottoms" type="button">BOTTOMS</button>
+        <button class="filter" data-category="accessories" type="button">ACCESSORIES</button>
+      </div>
+      <div class="catalog-tools"><span>CODE52 / PRODUCTS</span></div>
+    </div>
+    <div class="product-grid" id="productGrid" aria-live="polite"></div>
+  </section>
+  <section class="section categories" id="categories">
+    <div class="section-head"><div><div class="eyebrow">02 / FIND YOUR FIT</div><h2 class="section-title">CATEGORIES</h2></div></div>
+    <div class="category-grid">
+      <a class="category" href="#catalog"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Футболки" loading="lazy"><span class="category-label">T-SHIRTS ↗</span></a>
+      <a class="category" href="#catalog"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" alt="Худи" loading="lazy"><span class="category-label">HOODIES ↗</span></a>
+      <a class="category" href="#catalog"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85" alt="Лонгсливы" loading="lazy"><span class="category-label">LONGSLEEVES ↗</span></a>
+      <a class="category" href="#catalog"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="Брюки" loading="lazy"><span class="category-label">BOTTOMS ↗</span></a>
+    </div>
+  </section>
+  <section class="campaign" aria-label="CODE52 campaign statement">
+    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2000&q=85" alt="Streetwear editorial campaign" loading="lazy">
+    <div class="campaign-content"><p>CODE52 / THE POINT OF VIEW</p><h2>NOT MADE<br>TO FIT IN.</h2><a class="button button-light" href="#catalog">DISCOVER THE DROP</a></div>
+  </section>
+  <section class="section manifesto" id="about">
+    <div><div class="eyebrow">03 / THE CODE</div><h2>YOUR STYLE.<br>YOUR RULES.</h2><p class="manifesto-copy">CODE52 — независимый взгляд на повседневную одежду. Чёткие силуэты, выразительные детали и вещи, которые говорят за тебя. Без лишнего. Без компромиссов.</p></div>
+    <div class="manifesto-mark">CODE52</div>
+  </section>
+  <section class="newsletter">
+    <p class="eyebrow">STAY IN THE LOOP</p><h2>ПЕРВЫМ УЗНАВАЙ<br>О НОВЫХ ДРОПАХ.</h2>
+    <form id="newsletterForm"><input type="email" placeholder="ТВОЙ E-MAIL" required aria-label="Электронная почта"><button type="submit">ПОДПИСАТЬСЯ ↗</button></form>
+    <small id="newsletterMessage">Никакого спама. Только новости CODE52.</small>
+  </section>
+</main>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="ПОИСК ПО КАТАЛОГУ" aria-label="Поиск по каталогу"><button id="searchClose" type="button" aria-label="Закрыть поиск">✕</button></div>
+<div class="mobile-nav"><a href="#catalog">SHOP</a><a href="#categories">CATEGORIES</a><a href="#about">ABOUT</a><button type="button" id="mobileCartOpen">BAG (<span id="mobileCartCount">0</span>)</button></div>
+<div class="mobile-nav-spacer"></div>
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand"><a class="footer-logo" href="#top">CODE52</a><div class="footer-desc">INDEPENDENT STREETWEAR</div></div>
+    <div class="footer-col"><h4>SHOP</h4><a href="#catalog">New arrivals</a><a href="#categories">Categories</a></div>
+    <div class="footer-col"><h4>INFORMATION</h4><a href="#about">About CODE52</a><a href="#delivery">Delivery</a><a href="#returns">Returns</a></div>
+    <div class="footer-col"><h4>CONTACT</h4><a href="#contacts">Contacts</a><a href="#contacts">Social media</a></div>
+  </div>
+  <div class="footer-bottom"><span>© CODE52 2026. ALL RIGHTS RESERVED.</span><span>MADE FOR YOUR EVERYDAY.</span></div>
+</footer>
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Корзина">
+  <div class="drawer-head"><h3>YOUR BAG <span id="drawerCount">(0)</span></h3><button class="icon-btn" id="cartClose" type="button" aria-label="Закрыть корзину">✕</button></div>
+  <div class="cart-items" id="cartItems"><p class="empty-cart">Здесь пока пусто.</p></div>
+  <div class="drawer-bottom"><div class="total"><span>ИТОГО</span><strong id="cartTotal">0 ₽</strong></div><button class="button button-light checkout" id="checkoutBtn" type="button">ОФОРМИТЬ ЗАКАЗ ↗</button><small>Стоимость доставки и способ оплаты менеджер подтвердит отдельно.</small></div>
+</aside>
+<section class="product-modal" id="productModal" aria-hidden="true">
+  <button class="modal-close" id="productModalClose" aria-label="Закрыть" type="button">✕</button>
+  <div class="modal-gallery" id="modalGallery"></div>
+  <div class="modal-details"><p class="eyebrow">CODE52 / PRODUCT</p><h2 id="modalName"></h2><p class="modal-price" id="modalPrice"></p><p class="modal-description" id="modalDescription"></p><div class="size-heading"><strong>РАЗМЕР</strong><span id="sizeHint">Выберите размер</span></div><div class="size-options" id="sizeOptions"></div><div class="quantity-row"><span>КОЛИЧЕСТВО</span><div><button id="qtyMinus" type="button">−</button><b id="modalQty">1</b><button id="qtyPlus" type="button">+</button></div></div><button class="button button-light modal-add" id="modalAdd" type="button" disabled>ВЫБЕРИТЕ РАЗМЕР</button><p class="modal-stock" id="modalStock"></p></div>
+</section>
+<section class="checkout-modal" id="checkoutModal" aria-hidden="true">
+  <div class="checkout-panel"><div class="checkout-head"><div><p class="eyebrow">CODE52 / CHECKOUT</p><h2>ОФОРМЛЕНИЕ<br>ЗАКАЗА</h2></div><button class="icon-btn" id="checkoutClose" type="button" aria-label="Закрыть">✕</button></div>
+    <form id="checkoutForm">
+      <label>ИМЯ И ФАМИЛИЯ<input name="customer_name" autocomplete="name" required maxlength="120" placeholder="Как к вам обращаться"></label>
+      <label>ТЕЛЕФОН<input name="customer_phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+7 900 000-00-00"></label>
+      <label>E-MAIL <span>(НЕОБЯЗАТЕЛЬНО)</span><input name="customer_email" type="email" autocomplete="email" maxlength="254" placeholder="mail@example.com"></label>
+      <label>СПОСОБ ДОСТАВКИ<select name="delivery_method" required><option value="manager">Согласовать с менеджером</option><option value="pickup">Самовывоз — детали согласуем</option><option value="courier">Курьер — детали согласуем</option><option value="other">Другой способ — обсудить</option></select></label>
+      <label>АДРЕС / ГОРОД<textarea name="delivery_address" required maxlength="500" rows="2" placeholder="Укажите город и адрес или напишите «уточнить»"></textarea></label>
+      <label>КОММЕНТАРИЙ <span>(НЕОБЯЗАТЕЛЬНО)</span><textarea name="customer_comment" maxlength="1000" rows="2" placeholder="Пожелания к заказу"></textarea></label>
+      <div class="checkout-summary"><div><span>ТОВАРЫ</span><strong id="checkoutSubtotal">0 ₽</strong></div><div><span>ДОСТАВКА</span><strong>СОГЛАСУЕТСЯ</strong></div><div class="checkout-grand"><span>К ОПЛАТЕ ЗА ТОВАРЫ</span><strong id="checkoutTotal">0 ₽</strong></div></div>
+      <p class="checkout-note">После отправки заказа менеджер свяжется с вами для подтверждения наличия, стоимости и сроков доставки, а также способа оплаты. Сейчас оплата на сайте не принимается.</p>
+      <button class="button button-light checkout-submit" id="checkoutSubmit" type="submit">ПОДТВЕРДИТЬ ЗАКАЗ ↗</button><p class="checkout-result" id="checkoutResult" role="status"></p>
+    </form>
+  </div>
+</section>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+</body></html>
