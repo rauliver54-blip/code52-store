@@ -185,3 +185,8 @@ body{background:var(--black);color:var(--white);font-family:Inter,Arial,sans-ser
     letter-spacing:.01em;
   }
 }
+
+
+/* Keep product photography in its original colors */
+.product-photo>img{filter:none!important}
+.product-card:hover .product-photo>img{filter:none!important}
