@@ -6,6 +6,11 @@ create table if not exists public.site_settings (
   updated_by uuid references auth.users(id) on delete set null
 );
 alter table public.site_settings enable row level security;
+
+-- Supabase table privileges are separate from RLS policies.
+-- Grant API roles the required SQL privileges; RLS below limits which rows/actions they can access.
+grant select on table public.site_settings to anon, authenticated;
+grant insert, update, delete on table public.site_settings to authenticated;
 drop policy if exists "Public can read published site settings" on public.site_settings;
 create policy "Public can read published site settings"
 on public.site_settings for select to anon, authenticated
