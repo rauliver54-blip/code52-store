@@ -70,3 +70,14 @@ $("#menuToggle").onclick=()=>$("#nav").classList.toggle("open");$("#searchToggle
 $("#searchClose").onclick=()=>{$("#searchPanel").classList.remove("open");$("#searchInput").value="";renderProducts()};$("#searchInput").addEventListener("input",renderProducts);
 $("#newsletterForm").onsubmit=e=>{e.preventDefault();$("#newsletterMessage").textContent="Спасибо! Подписка будет подключена перед запуском.";e.target.reset()};
 renderProducts();renderCart();loadSupabaseCatalog();
+
+
+/* Approved Urban Editorial header and mobile navigation behavior */
+const siteHeader=$("#siteHeader");
+if(siteHeader){
+ const updateHeader=()=>siteHeader.classList.toggle("scrolled",window.scrollY>80);
+ window.addEventListener("scroll",updateHeader,{passive:true});
+ updateHeader();
+}
+$("#mobileCartOpen")?.addEventListener("click",openCart);
+$("#nav")?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>$("#nav").classList.remove("open")));
