@@ -161,3 +161,27 @@ body{background:var(--black);color:var(--white);font-family:Inter,Arial,sans-ser
  .search-panel{top:27px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* HERO WORDMARK LEGIBILITY FIX */
+.hero-content{width:100%;max-width:100%;min-width:0}
+.hero-title{
+  display:block;
+  width:max-content;
+  max-width:100%;
+  margin-inline:auto;
+  font-family:"Oswald","Arial Narrow",Impact,sans-serif;
+  font-size:clamp(64px,13vw,168px);
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.025em;
+  white-space:nowrap;
+  overflow:visible;
+  text-rendering:geometricPrecision;
+}
+@media(max-width:600px){
+  .hero-title{
+    font-size:clamp(58px,17vw,104px);
+    letter-spacing:.01em;
+  }
+}
