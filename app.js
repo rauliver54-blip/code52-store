@@ -36,6 +36,23 @@ function updateModalButton(){
  const btn=$("#modalAdd");btn.disabled=!selectedVariant;btn.textContent=selectedVariant?"ДОБАВИТЬ В КОРЗИНУ — "+money(selectedProduct.price*modalQuantity):"ВЫБЕРИТЕ РАЗМЕР";
  if(selectedVariant){const remaining=Number(selectedVariant.stock);$("#modalStock").textContent="В наличии: "+remaining+" шт.";$("#qtyPlus").disabled=modalQuantity>=remaining}else{$("#modalStock").textContent="";$("#qtyPlus").disabled=false}
 }
+
+async function loadSiteDesignSettings(){
+ if(!supabaseClient)return;
+ try{
+  const {data,error}=await supabaseClient.from("site_settings").select("settings").eq("setting_key","published").maybeSingle();
+  if(error)throw error;
+  const d=data?.settings;if(!d)return;
+  const setText=(selector,value)=>{const node=$(selector);if(node&&typeof value==="string")node.textContent=value};
+  setText(".hero-kicker",d.hero_kicker);setText(".hero-title",d.hero_title);setText(".hero-sub",d.hero_subtitle);
+  const cta=$(".hero-content .button");if(cta){if(d.hero_button_text)cta.textContent=d.hero_button_text;if(d.hero_button_link)cta.setAttribute("href",d.hero_button_link)}
+  if(typeof d.hero_image==="string"&&d.hero_image){try{const u=new URL(d.hero_image);if(u.protocol==="https:"){$(".hero-image").src=u.href}}catch{}}
+  const root=document.documentElement;
+  for(const [key,css] of [["background","--black"],["text","--white"],["surface","--surface"],["muted","--muted"]])if(/^#[0-9a-fA-F]{6}$/.test(d[key]||""))root.style.setProperty(css,d[key]);
+  root.style.setProperty("--product-image-filter",d.product_filter==="grayscale"?"grayscale(100%)":"none");
+ }catch(err){console.warn("CODE52 design settings:",err)}
+}
+
 async function loadSupabaseCatalog(){
  const cfg=window.CODE52_CONFIG||{};if(!window.supabase||!cfg.supabaseUrl||!cfg.supabaseAnonKey)return;
  try{
@@ -47,6 +64,7 @@ async function loadSupabaseCatalog(){
    return {id:p.id,name:p.name,description:p.description,category:p.category,price:Number(p.price_rub),tag:p.badge_text||"",tagBg:p.badge_bg_color||"#f4f3ef",tagColor:p.badge_text_color||"#080808",tagBorder:p.badge_border_color||"#f4f3ef",meta:p.category,image:images[0]||null,images,photo:"",variants:(p.product_variants||[]).filter(v=>v.is_active).map(v=>({id:v.id,size:v.size,color:v.color,stock:v.stock_quantity}))};
   });
   renderProducts();
+  await loadSiteDesignSettings();
  }catch(err){console.error("CODE52 catalog:",err);toast("Не удалось загрузить каталог из базы данных")}
 }
 $("#productGrid").addEventListener("click",e=>{const card=e.target.closest("[data-open]");if(card)openProduct(card.dataset.open)});
